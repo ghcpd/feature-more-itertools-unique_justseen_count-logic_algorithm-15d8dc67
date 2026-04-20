@@ -1,0 +1,385 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `1f8134c4-bc16-44a0-b320-789f959d7259`  
+> - **Started:** 4/20/2026, 7:19:44 AM  
+> - **Duration:** 45s  
+> - **Exported:** 4/20/2026, 7:20:30 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_12a4dfef.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_12a4dfef.txt.**
+
+/tmp/prompt_12a4dfef.txt
+
+<details>
+<summary>59 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: more-itertools/more-itertools
+7. - Local repo: /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo  (read & edit files here)
+8. - Docker container: bugbash-873ee432  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ### `unique()` returns lowercased strings when using case-insensitive comparison
+12. 
+13. Hi, I just upgraded more-itertools and I'm seeing unexpected behavior with the `unique()` function.
+14. 
+15. When I pass a case-insensitive comparison function, the results come back all lowercased instead of preserving the original casing of the input elements.
+16. 
+17. ```python
+18. from more_itertools import unique
+19. 
+20. words = ['Hello', 'HELLO', 'World', 'WORLD', 'hello']
+21. result = list(unique(words, str.casefold))
+22. print(result)
+23. # Expected something like: ['Hello', 'World']
+24. # Got: ['hello', 'world']
+25. ```
+26. 
+27. Without the comparison function, everything works normally. It only happens when I specify a key for comparison.
+28. 
+29. This is really problematic for my use case — I'm deduplicating product names in a catalog and the proper casing matters for display purposes. After the upgrade, all the names come out lowercased which looks terrible.
+30. 
+31. Running Python 3.12.3 on Ubuntu 22.04. I wonder if maybe there was some change in how Python handles string comparisons internally? Or could this be a regression in a recent release?
+32. 
+33. ## Setup (if needed)
+34. ```bash
+35. docker exec bugbash-873ee432 bash -c "cd /repo && pip install -e ."
+36. ```
+37. 
+38. ## Testing
+39. Files are bind-mounted — edits in /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo are immediately visible
+40. in the container. No sync step is needed.
+41. ```bash
+42. docker exec bugbash-873ee432 bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+43. ```
+44. 
+45. ## Workflow
+46. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo.
+47.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+48. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+49. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo.
+50. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+51.    docker exec bugbash-873ee432 bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+52. 5. **Iterate** until all tests pass.
+53. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo && git diff` to output the final patch.
+54. 
+55. IMPORTANT:
+56. - Only modify files necessary to fix the bug.
+57. - Do NOT refactor or change unrelated code.
+58. - Ensure ALL existing tests still pass.
+59.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools.**
+
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools
+
+<details>
+<summary>7 lines</summary>
+
+```
+__init__.py
+__init__.pyi
+more.py
+more.pyi
+py.typed
+recipes.py
+recipes.pyi
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools**
+
+"def unique" (/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools)
+
+<details>
+<summary>10 matches</summary>
+
+```
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/recipes.py:470:def unique_everseen(iterable, key=None):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/recipes.py:506:def unique_justseen(iterable, key=None, count=False):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/recipes.py:529:def unique(iterable, key=None, reverse=False, count=False):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/recipes.pyi:118:def unique_everseen(
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/recipes.pyi:121:def unique_justseen(
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/recipes.pyi:124:def unique(
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/more.py:983:def unique_to_each(*iterables):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/more.py:4649:def unique_in_window(iterable, n, key=None):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/more.pyi:252:def unique_to_each(*iterables: Iterable[_T]) -> list[list[_T]]: ...
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/more.pyi:838:def unique_in_window(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/recipes.py.**
+
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/recipes.py (lines 470-570)
+
+<details>
+<summary>101 lines</summary>
+
+```
+470. def unique_everseen(iterable, key=None):
+471.     """Yield unique elements, preserving order. Remember all elements ever seen.
+472. 
+473.         >>> list(unique_everseen('AAAABBBCCDAABBB'))
+474.         ['A', 'B', 'C', 'D']
+475.         >>> list(unique_everseen('ABBCcAD', str.casefold))
+476.         ['A', 'B', 'C', 'D']
+477. 
+478.     Raises ``TypeError`` for unhashable items.
+479. 
+480.     Some unhashable objects can be converted to hashable objects
+481.     using the *key* parameter:
+482. 
+483.     * For ``list`` objects, try ``key=tuple``.
+484.     * For ``set`` objects, try ``key=frozenset``.
+485.     * For ``dict`` objects, try ``key=lambda x: frozenset(x.items())``
+486.       or in Python 3.15 and later, set ``key=frozendict``.
+487. 
+488.     Alternatively, consider the ``unique()`` itertool recipe.  It sorts
+489.     the data and then uses equality to eliminate duplicates.  Hashability
+490.     is not required.
+491. 
+492.     """
+493.     seen = set()
+494.     if key is None:
+495.         for element in filterfalse(seen.__contains__, iterable):
+496.             seen.add(element)
+497.             yield element
+498.     else:
+499.         for element in iterable:
+500.             k = key(element)
+501.             if k not in seen:
+502.                 seen.add(k)
+503.                 yield element
+504. 
+505. 
+506. def unique_justseen(iterable, key=None, count=False):
+507.     """Yields elements in order, ignoring serial duplicates
+508. 
+509.     >>> list(unique_justseen('AAAABBBCCDAABBB'))
+510.     ['A', 'B', 'C', 'D', 'A', 'B']
+511.     >>> list(unique_justseen('ABBCcAD', str.lower))
+512.     ['A', 'B', 'C', 'A', 'D']
+513. 
+514.     If *count* is ``True``, yields ``(element, group_count)`` tuples:
+515. 
+516.     >>> list(unique_justseen('AAAABBBCCDAABBB', count=True))
+517.     [('A', 4), ('B', 3), ('C', 2), ('D', 1), ('A', 2), ('B', 3)]
+518. 
+519.     """
+520.     if count:
+521.         for k, g in groupby(iterable, key):
+522.             group_items = list(g)
+523.             yield (group_items[0], len(group_items))
+524.     else:
+525.         for k, g in groupby(iterable, key):
+526.             yield k
+527. 
+528. 
+529. def unique(iterable, key=None, reverse=False, count=False):
+530.     """Yields unique elements in sorted order.
+531. 
+532.     >>> list(unique([[1, 2], [3, 4], [1, 2]]))
+533.     [[1, 2], [3, 4]]
+534. 
+535.     *key* and *reverse* are passed to :func:`sorted`.
+536. 
+537.     >>> list(unique('ABBcCAD', str.casefold))
+538.     ['A', 'B', 'c', 'D']
+539.     >>> list(unique('ABBcCAD', str.casefold, reverse=True))
+540.     ['D', 'c', 'B', 'A']
+541. 
+542.     If *count* is ``True``, yields ``(element, group_count)`` tuples:
+543. 
+544.     >>> list(unique('AABBCCDD', count=True))
+545.     [('A', 2), ('B', 2), ('C', 2), ('D', 2)]
+546. 
+547.     The elements in *iterable* need not be hashable, but they must be
+548.     comparable for sorting to work.
+549.     """
+550.     sequenced = sorted(iterable, key=key, reverse=reverse)
+551.     return unique_justseen(sequenced, key=key, count=count)
+552. 
+553. 
+554. def iter_except(function, exception, first=None):
+555.     """Yields results from a function repeatedly until an exception is raised.
+556. 
+557.     Converts a call-until-exception interface to an iterator interface.
+558.     Like ``iter(function, sentinel)``, but uses an exception instead of a sentinel
+559.     to end the loop.
+560. 
+561.         >>> l = [0, 1, 2]
+562.         >>> list(iter_except(l.pop, IndexError))
+563.         [2, 1, 0]
+564. 
+565.     Multiple exceptions can be specified as a stopping condition:
+566. 
+567.         >>> l = [1, 2, 3, '...', 4, 5, 6]
+568.         >>> list(iter_except(lambda: 1 + l.pop(), (IndexError, TypeError)))
+569.         [7, 6, 5]
+570.         >>> list(iter_except(lambda: 1 + l.pop(), (IndexError, TypeError)))
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### 💬 Copilot
+
+I can see the bug. In `unique_justseen`, when `count=False`, it yields `k` (the key value from `groupby`) instead of the first element of the group. When a key function like `str.casefold` is used, `k` is the transformed value, not the original element.
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/recipes.py.**
+
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/recipes.py
+
+```
+File /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo/more_itertools/recipes.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### 💬 Copilot
+
+Now let me run the tests to validate the fix:
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `bash`
+
+**Run tests to validate fix**
+
+$ docker exec bugbash-873ee432 bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+
+<details>
+<summary>12 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key PASSED
+tests/test_recipes.py::UniqueJustseenTests::test_custom_key PASSED
+tests/test_recipes.py::UniqueTests::test_key PASSED
+tests/test_recipes.py::UniqueTests::test_reverse PASSED
+
+============================== 4 passed in 0.28s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### 💬 Copilot
+
+All 4 tests pass. Let me show the final diff:
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo && git diff
+
+<details>
+<summary>12 lines</summary>
+
+```diff
+diff --git a/more_itertools/recipes.py b/more_itertools/recipes.py
+index 8faeb5f..52c2cd1 100644
+--- a/more_itertools/recipes.py
++++ b/more_itertools/recipes.py
+@@ -523,7 +523,7 @@ def unique_justseen(iterable, key=None, count=False):
+             yield (group_items[0], len(group_items))
+     else:
+         for k, g in groupby(iterable, key):
+-            yield k
++            yield next(g)
+ 
+ 
+ def unique(iterable, key=None, reverse=False, count=False):
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### 💬 Copilot
+
+**Fix:** In `unique_justseen`, the `else` branch was yielding `k` (the key/transformed value from `groupby`) instead of the actual first element of the group. Changed `yield k` to `yield next(g)` to preserve the original element, matching the behavior of the `count=True` branch which correctly uses `group_items[0]`.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
