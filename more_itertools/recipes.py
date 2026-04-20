@@ -523,7 +523,7 @@ def unique_justseen(iterable, key=None, count=False):
             yield (group_items[0], len(group_items))
     else:
         for k, g in groupby(iterable, key):
-            yield k
+            yield next(g)
 
 
 def unique(iterable, key=None, reverse=False, count=False):
