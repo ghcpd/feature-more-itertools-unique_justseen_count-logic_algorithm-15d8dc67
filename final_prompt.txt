@@ -1,0 +1,58 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: more-itertools/more-itertools
+- Local repo: /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo  (read & edit files here)
+- Docker container: bugbash-873ee432  (test here, repo mounted at /repo)
+
+## Problem Statement
+### `unique()` returns lowercased strings when using case-insensitive comparison
+
+Hi, I just upgraded more-itertools and I'm seeing unexpected behavior with the `unique()` function.
+
+When I pass a case-insensitive comparison function, the results come back all lowercased instead of preserving the original casing of the input elements.
+
+```python
+from more_itertools import unique
+
+words = ['Hello', 'HELLO', 'World', 'WORLD', 'hello']
+result = list(unique(words, str.casefold))
+print(result)
+# Expected something like: ['Hello', 'World']
+# Got: ['hello', 'world']
+```
+
+Without the comparison function, everything works normally. It only happens when I specify a key for comparison.
+
+This is really problematic for my use case — I'm deduplicating product names in a catalog and the proper casing matters for display purposes. After the upgrade, all the names come out lowercased which looks terrible.
+
+Running Python 3.12.3 on Ubuntu 22.04. I wonder if maybe there was some change in how Python handles string comparisons internally? Or could this be a regression in a recent release?
+
+## Setup (if needed)
+```bash
+docker exec bugbash-873ee432 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-873ee432 bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-873ee432 bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_claude-opus-4.6_iroql8_b/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
