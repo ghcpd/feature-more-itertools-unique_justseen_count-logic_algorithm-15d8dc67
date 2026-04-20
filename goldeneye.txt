@@ -1,0 +1,628 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `3fd1ddca-147d-4b3f-a581-5a76ccf01d92`  
+> - **Started:** 4/20/2026, 7:19:44 AM  
+> - **Duration:** 1m 13s  
+> - **Exported:** 4/20/2026, 7:20:57 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_8e5cb3bb.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_8e5cb3bb.txt.**
+
+/tmp/prompt_8e5cb3bb.txt
+
+<details>
+<summary>59 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: more-itertools/more-itertools
+7. - Local repo: /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo  (read & edit files here)
+8. - Docker container: bugbash-74a7b411  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ### `unique()` returns lowercased strings when using case-insensitive comparison
+12. 
+13. Hi, I just upgraded more-itertools and I'm seeing unexpected behavior with the `unique()` function.
+14. 
+15. When I pass a case-insensitive comparison function, the results come back all lowercased instead of preserving the original casing of the input elements.
+16. 
+17. ```python
+18. from more_itertools import unique
+19. 
+20. words = ['Hello', 'HELLO', 'World', 'WORLD', 'hello']
+21. result = list(unique(words, str.casefold))
+22. print(result)
+23. # Expected something like: ['Hello', 'World']
+24. # Got: ['hello', 'world']
+25. ```
+26. 
+27. Without the comparison function, everything works normally. It only happens when I specify a key for comparison.
+28. 
+29. This is really problematic for my use case — I'm deduplicating product names in a catalog and the proper casing matters for display purposes. After the upgrade, all the names come out lowercased which looks terrible.
+30. 
+31. Running Python 3.12.3 on Ubuntu 22.04. I wonder if maybe there was some change in how Python handles string comparisons internally? Or could this be a regression in a recent release?
+32. 
+33. ## Setup (if needed)
+34. ```bash
+35. docker exec bugbash-74a7b411 bash -c "cd /repo && pip install -e ."
+36. ```
+37. 
+38. ## Testing
+39. Files are bind-mounted — edits in /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo are immediately visible
+40. in the container. No sync step is needed.
+41. ```bash
+42. docker exec bugbash-74a7b411 bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+43. ```
+44. 
+45. ## Workflow
+46. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo.
+47.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+48. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+49. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo.
+50. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+51.    docker exec bugbash-74a7b411 bash -c "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs"
+52. 5. **Iterate** until all tests pass.
+53. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo && git diff` to output the final patch.
+54. 
+55. IMPORTANT:
+56. - Only modify files necessary to fix the bug.
+57. - Do NOT refactor or change unrelated code.
+58. - Ensure ALL existing tests still pass.
+59.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `bash`
+
+**Check repo state and container image**
+
+$ git --no-pager status --short && echo '---' && pwd && echo '---' && printenv DEPS_IMAGE
+
+```
+?? final_prompt.txt
+---
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo
+---
+<exited with exit code 1>
+```
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### 💬 Copilot
+
+I’ve isolated the report to the uniqueness helpers and am patching the root cause now.
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def unique(?:_justseen)?\\b|classify_unique|unique_everseen",
+  "path": "/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools",
+  "output_mode": "content",
+  "n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>25 lines</summary>
+
+```
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.py:    'unique_everseen',
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.py:def unique_everseen(iterable, key=None):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.py:        >>> list(unique_everseen('AAAABBBCCDAABBB'))
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.py:        >>> list(unique_everseen('ABBCcAD', str.casefold))
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.py:def unique_justseen(iterable, key=None, count=False):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.py:def unique(iterable, key=None, reverse=False, count=False):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:    unique_everseen,
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:    'classify_unique',
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:    generators = [unique_everseen(enumerate(pool), key=itemgetter(1))]
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:                unique_everseen(
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:    This function is analogous to :func:`unique_everseen` and is subject to
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:def classify_unique(iterable, key=None):
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:       ``True`` otherwise (i.e. the equivalent of :func:`unique_everseen`)
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:    >>> list(classify_unique('otto'))    # doctest: +NORMALIZE_WHITESPACE
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:    This function is analogous to :func:`unique_everseen` and is subject to
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:        is_unique_everseen = False
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:                is_unique_everseen = True
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:                is_unique_everseen = True
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py:        yield element, is_unique_justseen, is_unique_everseen
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.pyi:    'classify_unique',
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.pyi:def classify_unique(
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.pyi:    'unique_everseen',
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.pyi:def unique_everseen(
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.pyi:def unique_justseen(
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.pyi:def unique(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py.**
+
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/more.py (lines 760-940)
+
+<details>
+<summary>181 lines</summary>
+
+```
+760. 
+761.     If *r* is given, only the *r*-length permutations are yielded.
+762. 
+763.         >>> sorted(distinct_permutations([1, 0, 1], r=2))
+764.         [(0, 1), (1, 0), (1, 1)]
+765.         >>> sorted(distinct_permutations(range(3), r=2))
+766.         [(0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)]
+767. 
+768.     *iterable* need not be sortable, but note that using equal (``x == y``)
+769.     but non-identical (``id(x) != id(y)``) elements may produce surprising
+770.     behavior. For example, ``1`` and ``True`` are equal but non-identical:
+771. 
+772.         >>> list(distinct_permutations([1, True, '3']))  # doctest: +SKIP
+773.         [
+774.             (1, True, '3'),
+775.             (1, '3', True),
+776.             ('3', 1, True)
+777.         ]
+778.         >>> list(distinct_permutations([1, 2, '3']))  # doctest: +SKIP
+779.         [
+780.             (1, 2, '3'),
+781.             (1, '3', 2),
+782.             (2, 1, '3'),
+783.             (2, '3', 1),
+784.             ('3', 1, 2),
+785.             ('3', 2, 1)
+786.         ]
+787.     """
+788. 
+789.     # Algorithm: https://w.wiki/Qai
+790.     def _full(A):
+791.         while True:
+792.             # Yield the permutation we have
+793.             yield tuple(A)
+794. 
+795.             # Find the largest index i such that A[i] < A[i + 1]
+796.             for i in range(size - 2, -1, -1):
+797.                 if A[i] < A[i + 1]:
+798.                     break
+799.             #  If no such index exists, this permutation is the last one
+800.             else:
+801.                 return
+802. 
+803.             # Find the largest index j greater than j such that A[i] < A[j]
+804.             for j in range(size - 1, i, -1):
+805.                 if A[i] < A[j]:
+806.                     break
+807. 
+808.             # Swap the value of A[i] with that of A[j], then reverse the
+809.             # sequence from A[i + 1] to form the new permutation
+810.             A[i], A[j] = A[j], A[i]
+811.             A[i + 1 :] = A[: i - size : -1]  # A[i + 1:][::-1]
+812. 
+813.     # Algorithm: modified from the above
+814.     def _partial(A, r):
+815.         # Split A into the first r items and the last r items
+816.         head, tail = A[:r], A[r:]
+817.         right_head_indexes = range(r - 1, -1, -1)
+818.         left_tail_indexes = range(len(tail))
+819. 
+820.         while True:
+821.             # Yield the permutation we have
+822.             yield tuple(head)
+823. 
+824.             # Starting from the right, find the first index of the head with
+825.             # value smaller than the maximum value of the tail - call it i.
+826.             pivot = tail[-1]
+827.             for i in right_head_indexes:
+828.                 if head[i] < pivot:
+829.                     break
+830.                 pivot = head[i]
+831.             else:
+832.                 return
+833. 
+834.             # Starting from the left, find the first value of the tail
+835.             # with a value greater than head[i] and swap.
+836.             for j in left_tail_indexes:
+837.                 if tail[j] > head[i]:
+838.                     head[i], tail[j] = tail[j], head[i]
+839.                     break
+840.             # If we didn't find one, start from the right and find the first
+841.             # index of the head with a value greater than head[i] and swap.
+842.             else:
+843.                 for j in right_head_indexes:
+844.                     if head[j] > head[i]:
+845.                         head[i], head[j] = head[j], head[i]
+846.                         break
+847. 
+848.             # Reverse head[i + 1:] and swap it with tail[:r - (i + 1)]
+849.             tail += head[: i - r : -1]  # head[i + 1:][::-1]
+850.             i += 1
+851.             head[i:], tail[:] = tail[: r - i], tail[r - i :]
+852. 
+853.     items = list(iterable)
+854. 
+855.     try:
+856.         items.sort()
+857.         sortable = True
+858.     except TypeError:
+859.         sortable = False
+860. 
+861.         indices_dict = defaultdict(list)
+862. 
+863.         for item in items:
+864.             indices_dict[items.index(item)].append(item)
+865. 
+866.         indices = [items.index(item) for item in items]
+867.         indices.sort()
+868. 
+869.         equivalent_items = {k: cycle(v) for k, v in indices_dict.items()}
+870. 
+871.         def permuted_items(permuted_indices):
+872.             return tuple(
+873.                 next(equivalent_items[index]) for index in permuted_indices
+874.             )
+875. 
+876.     size = len(items)
+877.     if r is None:
+878.         r = size
+879. 
+880.     # functools.partial(_partial, ... )
+881.     algorithm = _full if (r == size) else partial(_partial, r=r)
+882. 
+883.     if 0 < r <= size:
+884.         if sortable:
+885.             return algorithm(items)
+886.         else:
+887.             return (
+888.                 permuted_items(permuted_indices)
+889.                 for permuted_indices in algorithm(indices)
+890.             )
+891. 
+892.     return iter(() if r else ((),))
+893. 
+894. 
+895. def derangements(iterable, r=None):
+896.     """Yield successive derangements of the elements in *iterable*.
+897. 
+898.     A derangement is a permutation in which no element appears at its original
+899.     index. In other words, a derangement is a permutation that has no fixed points.
+900. 
+901.     Suppose Alice, Bob, Carol, and Dave are playing Secret Santa.
+902.     The code below outputs all of the different ways to assign gift recipients
+903.     such that nobody is assigned to himself or herself:
+904. 
+905.         >>> for d in derangements(['Alice', 'Bob', 'Carol', 'Dave']):
+906.         ...    print(', '.join(d))
+907.         Bob, Alice, Dave, Carol
+908.         Bob, Carol, Dave, Alice
+909.         Bob, Dave, Alice, Carol
+910.         Carol, Alice, Dave, Bob
+911.         Carol, Dave, Alice, Bob
+912.         Carol, Dave, Bob, Alice
+913.         Dave, Alice, Bob, Carol
+914.         Dave, Carol, Alice, Bob
+915.         Dave, Carol, Bob, Alice
+916. 
+917.     If *r* is given, only the *r*-length derangements are yielded.
+918. 
+919.         >>> sorted(derangements(range(3), 2))
+920.         [(1, 0), (1, 2), (2, 0)]
+921.         >>> sorted(derangements([0, 2, 3], 2))
+922.         [(2, 0), (2, 3), (3, 0)]
+923. 
+924.     Elements are treated as unique based on their position, not on their value.
+925. 
+926.     Consider the Secret Santa example with two *different* people who have
+927.     the *same* name. Then there are two valid gift assignments even though
+928.     it might appear that a person is assigned to themselves:
+929. 
+930.         >>> names = ['Alice', 'Bob', 'Bob']
+931.         >>> list(derangements(names))
+932.         [('Bob', 'Bob', 'Alice'), ('Bob', 'Alice', 'Bob')]
+933. 
+934.     To avoid confusion, make the inputs distinct:
+935. 
+936.         >>> deduped = [f'{name}{index}' for index, name in enumerate(names)]
+937.         >>> list(derangements(deduped))
+938.         [('Bob1', 'Bob2', 'Alice0'), ('Bob2', 'Alice0', 'Bob1')]
+939. 
+940.     The number of derangements of a set of size *n* is known as the
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.py.**
+
+/tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.py (lines 480-620)
+
+<details>
+<summary>141 lines</summary>
+
+```
+480.     Some unhashable objects can be converted to hashable objects
+481.     using the *key* parameter:
+482. 
+483.     * For ``list`` objects, try ``key=tuple``.
+484.     * For ``set`` objects, try ``key=frozenset``.
+485.     * For ``dict`` objects, try ``key=lambda x: frozenset(x.items())``
+486.       or in Python 3.15 and later, set ``key=frozendict``.
+487. 
+488.     Alternatively, consider the ``unique()`` itertool recipe.  It sorts
+489.     the data and then uses equality to eliminate duplicates.  Hashability
+490.     is not required.
+491. 
+492.     """
+493.     seen = set()
+494.     if key is None:
+495.         for element in filterfalse(seen.__contains__, iterable):
+496.             seen.add(element)
+497.             yield element
+498.     else:
+499.         for element in iterable:
+500.             k = key(element)
+501.             if k not in seen:
+502.                 seen.add(k)
+503.                 yield element
+504. 
+505. 
+506. def unique_justseen(iterable, key=None, count=False):
+507.     """Yields elements in order, ignoring serial duplicates
+508. 
+509.     >>> list(unique_justseen('AAAABBBCCDAABBB'))
+510.     ['A', 'B', 'C', 'D', 'A', 'B']
+511.     >>> list(unique_justseen('ABBCcAD', str.lower))
+512.     ['A', 'B', 'C', 'A', 'D']
+513. 
+514.     If *count* is ``True``, yields ``(element, group_count)`` tuples:
+515. 
+516.     >>> list(unique_justseen('AAAABBBCCDAABBB', count=True))
+517.     [('A', 4), ('B', 3), ('C', 2), ('D', 1), ('A', 2), ('B', 3)]
+518. 
+519.     """
+520.     if count:
+521.         for k, g in groupby(iterable, key):
+522.             group_items = list(g)
+523.             yield (group_items[0], len(group_items))
+524.     else:
+525.         for k, g in groupby(iterable, key):
+526.             yield k
+527. 
+528. 
+529. def unique(iterable, key=None, reverse=False, count=False):
+530.     """Yields unique elements in sorted order.
+531. 
+532.     >>> list(unique([[1, 2], [3, 4], [1, 2]]))
+533.     [[1, 2], [3, 4]]
+534. 
+535.     *key* and *reverse* are passed to :func:`sorted`.
+536. 
+537.     >>> list(unique('ABBcCAD', str.casefold))
+538.     ['A', 'B', 'c', 'D']
+539.     >>> list(unique('ABBcCAD', str.casefold, reverse=True))
+540.     ['D', 'c', 'B', 'A']
+541. 
+542.     If *count* is ``True``, yields ``(element, group_count)`` tuples:
+543. 
+544.     >>> list(unique('AABBCCDD', count=True))
+545.     [('A', 2), ('B', 2), ('C', 2), ('D', 2)]
+546. 
+547.     The elements in *iterable* need not be hashable, but they must be
+548.     comparable for sorting to work.
+549.     """
+550.     sequenced = sorted(iterable, key=key, reverse=reverse)
+551.     return unique_justseen(sequenced, key=key, count=count)
+552. 
+553. 
+554. def iter_except(function, exception, first=None):
+555.     """Yields results from a function repeatedly until an exception is raised.
+556. 
+557.     Converts a call-until-exception interface to an iterator interface.
+558.     Like ``iter(function, sentinel)``, but uses an exception instead of a sentinel
+559.     to end the loop.
+560. 
+561.         >>> l = [0, 1, 2]
+562.         >>> list(iter_except(l.pop, IndexError))
+563.         [2, 1, 0]
+564. 
+565.     Multiple exceptions can be specified as a stopping condition:
+566. 
+567.         >>> l = [1, 2, 3, '...', 4, 5, 6]
+568.         >>> list(iter_except(lambda: 1 + l.pop(), (IndexError, TypeError)))
+569.         [7, 6, 5]
+570.         >>> list(iter_except(lambda: 1 + l.pop(), (IndexError, TypeError)))
+571.         [4, 3, 2]
+572.         >>> list(iter_except(lambda: 1 + l.pop(), (IndexError, TypeError)))
+573.         []
+574. 
+575.     """
+576.     with suppress(exception):
+577.         if first is not None:
+578.             yield first()
+579.         while True:
+580.             yield function()
+581. 
+582. 
+583. def first_true(iterable, default=None, pred=None):
+584.     """
+585.     Returns the first true value in the iterable.
+586. 
+587.     If no true value is found, returns *default*
+588. 
+589.     If *pred* is not None, returns the first item for which
+590.     ``pred(item) == True`` .
+591. 
+592.         >>> first_true(range(10))
+593.         1
+594.         >>> first_true(range(10), pred=lambda x: x > 5)
+595.         6
+596.         >>> first_true(range(10), default='missing', pred=lambda x: x > 9)
+597.         'missing'
+598. 
+599.     """
+600.     return next(filter(pred, iterable), default)
+601. 
+602. 
+603. def random_product(*iterables, repeat=1):
+604.     """Draw an item at random from each of the input iterables.
+605. 
+606.         >>> random_product('abc', range(4), 'XYZ')  # doctest:+SKIP
+607.         ('c', 3, 'Z')
+608. 
+609.     If *repeat* is provided as a keyword argument, that many items will be
+610.     drawn from each iterable.
+611. 
+612.         >>> random_product('abcd', range(4), repeat=2)  # doctest:+SKIP
+613.         ('a', 2, 'd', 3)
+614. 
+615.     This equivalent to taking a random selection from
+616.     ``itertools.product(*args, repeat=repeat)``.
+617. 
+618.     """
+619.     pools = tuple(map(tuple, iterables)) * repeat
+620.     return tuple(map(choice, pools))
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### 💬 Copilot
+
+I found the regression: the keyed path was yielding the normalized group key instead of the original item.
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.py\n@@\n     if count:\n         for k, g in groupby(iterable, key):\n             group_items = list(g)\n             yield (group_items[0], len(group_items))\n     else:\n         for k, g in groupby(iterable, key):\n-            yield k\n+            yield next(g)\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-more-itertools-unique_justseen_count-logic_algorithm-15d8dc67_goldeneye_02y42784/repo/more_itertools/recipes.py
+```
+
+
+---
+
+<sub>⏱️ 1m 5s</sub>
+
+### ✅ `bash`
+
+**Run targeted container tests and show patch**
+
+$ docker exec bugbash-74a7b411 bash -lc "cd /repo && python3 -m pytest tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key tests/test_recipes.py::UniqueJustseenTests::test_custom_key tests/test_recipes.py::UniqueTests::test_key tests/test_recipes.py::UniqueTests::test_reverse -xvs && python3 -m pytest tests/test_recipes.py -q" && echo '---DIFF---' && git --no-pager diff -- more_itertools/recipes.py
+
+<details>
+<summary>28 lines</summary>
+
+```diff
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key PASSED
+tests/test_recipes.py::UniqueJustseenTests::test_custom_key PASSED
+tests/test_recipes.py::UniqueTests::test_key PASSED
+tests/test_recipes.py::UniqueTests::test_reverse PASSED
+
+============================== 4 passed in 0.31s ===============================
+....................................................................................................... [ 73%]
+...................... [ 89%]
+...............                   [100%]
+140 passed, 9850 subtests passed in 14.70s
+---DIFF---
+diff --git a/more_itertools/recipes.py b/more_itertools/recipes.py
+index 8faeb5f..52c2cd1 100644
+--- a/more_itertools/recipes.py
++++ b/more_itertools/recipes.py
+@@ -523,7 +523,7 @@ def unique_justseen(iterable, key=None, count=False):
+             yield (group_items[0], len(group_items))
+     else:
+         for k, g in groupby(iterable, key):
+-            yield k
++            yield next(g)
+ 
+ 
+ def unique(iterable, key=None, reverse=False, count=False):
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in `more_itertools/recipes.py`: keyed `unique_justseen()`/`unique()` now preserve the original element instead of yielding the transformed comparison key, so case-insensitive deduplication returns values like `['Hello', 'World']` rather than `['hello', 'world']`.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
